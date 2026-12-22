@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       Ticket Triage Agent for Service Delivery
+       Built by Sreesti — a portfolio project
+       Tech used: HTML5 + CSS3 + a little Vanilla JavaScript
+       No framework. No library. Just clean, readable code.
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An agentic AI concept that reads a support ticket, classifies it, sets priority and SLA, flags escalation risk, routes it to the right team and drafts the first response for human approval." />
+  <title>Ticket Triage Agent — Service Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Ticket Triage Agent home">
+      <span class="logo-mark" aria-hidden="true">✦</span>
+      <span>Triage<span class="logo-accent">Agent</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#demo">Live Demo</a>
+      <a href="#queue">Ticket Queue</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#skills">Skills</a>
+      <a href="#builder">About Me</a>
+    </nav>
+    <a class="button button-small" href="#demo">Try the Agent</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Agentic AI · Service Delivery · Portfolio Project</p>
+        <h1>
+          Every ticket, understood<br />
+          <span class="gradient-text">before a human touches it.</span>
+        </h1>
+        <p class="hero-subtitle">
+          The Ticket Triage Agent reads an incoming support ticket, classifies it,
+          decides its priority and SLA, flags escalation risk, routes it to the
+          right team, and drafts the first response for human approval — so
+          service delivery teams start with answers, not with sorting.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#demo">Run a Live Triage →</a>
+          <a class="button button-ghost" href="#how-it-works">See How It Works</a>
+        </div>
+        <ul class="hero-points">
+          <li>✓ Built with semantic HTML5</li>
+          <li>✓ Styled with modern CSS3</li>
+          <li>✓ Fully responsive &amp; accessible</li>
+        </ul>
+      </div>
+
+      <aside class="hero-card" aria-label="Example agent output">
+        <div class="hero-card-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="hero-card-title">agent-output.json</span>
+        </div>
+        <div class="ticket-preview">
+          <p class="ticket-label">Incoming ticket</p>
+          <p class="ticket-title">“Payment page is down, customers cannot checkout”</p>
+        </div>
+        <div class="agent-steps">
+          <p><span>01</span> Reading ticket intent…</p>
+          <p><span>02</span> Category detected: <strong>Application Incident</strong></p>
+          <p><span>03</span> Priority set: <strong class="text-danger">P1 — Critical</strong></p>
+          <p><span>04</span> Routed to: <strong>Application Support L2</strong></p>
+          <p><span>05</span> Escalation risk: <strong class="text-danger">High — act now</strong></p>
+          <p><span>06</span> First response drafted for human approval ✓</p>
+        </div>
+        <div class="hero-card-footer">
+          <div><strong>4 hrs</strong><small>SLA target</small></div>
+          <div><strong>96%</strong><small>Confidence</small></div>
+          <div><strong>&lt; 5 sec</strong><small>Triage time</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= STATS STRIP ================= -->
+    <section class="stats" aria-label="Why triage matters">
+      <article><strong>300+</strong><p>tickets handled in my service-delivery experience</p></article>
+      <article><strong>~8</strong><p>team members coordinated on delivery projects</p></article>
+      <article><strong>0</strong><p>escalations — the standard this agent is designed to protect</p></article>
+      <article><strong>5</strong><p>agent steps: read, classify, prioritise, route, respond</p></article>
+    </section>
+
+    <!-- ================= LIVE DEMO ================= -->
+    <section class="section" id="demo">
+      <div class="section-heading">
+        <p class="eyebrow">Live Demo</p>
+        <h2>Give the agent a ticket</h2>
+        <p>
+          Type a real support issue, or pick a sample. The agent logic in
+          <code>script.js</code> will classify it, set priority and SLA, flag
+          escalation risk, choose the owning team, suggest a knowledge
+          article, and draft a first reply for a human to approve.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <form class="card demo-form" id="triage-form">
+          <h3>New Ticket</h3>
+
+          <label for="ticket-title">Ticket title</label>
+          <input id="ticket-title" type="text"
+                 placeholder="e.g. Login page shows error for all users" required />
+
+          <label for="ticket-description">Description</label>
+          <textarea id="ticket-description" rows="4"
+            placeholder="Describe the issue, who is affected, and any error message you see…"></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="ticket-impact">Business impact</label>
+              <select id="ticket-impact">
+                <option value="low">Low — one user</option>
+                <option value="medium" selected>Medium — a team</option>
+                <option value="high">High — many users</option>
+                <option value="critical">Critical — business stopped</option>
+              </select>
+            </div>
+            <div>
+              <label for="ticket-urgency">Urgency</label>
+              <select id="ticket-urgency">
+                <option value="low">Low — can wait</option>
+                <option value="medium" selected>Medium — today</option>
+                <option value="high">High — right now</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="ticket-waiting">Time already waiting</label>
+          <select id="ticket-waiting">
+            <option value="0" selected>Just raised</option>
+            <option value="2">About 2 hours</option>
+            <option value="6">About 6 hours</option>
+            <option value="18">About 18 hours</option>
+            <option value="30">More than a day</option>
+          </select>
+
+          <button class="button button-full" type="submit">✦ Run Agent Triage</button>
+
+          <p class="sample-label">Or try a sample ticket:</p>
+          <div class="sample-buttons">
+            <button type="button" class="chip" data-sample="outage">Production outage</button>
+            <button type="button" class="chip" data-sample="access">Access request</button>
+            <button type="button" class="chip" data-sample="data">Wrong report data</button>
+            <button type="button" class="chip" data-sample="email">Email not rendering</button>
+          </div>
+        </form>
+
+        <article class="card result-card" id="result-card" aria-live="polite">
+          <div class="result-empty" id="result-empty">
+            <span class="result-icon" aria-hidden="true">◎</span>
+            <h3>Agent is ready</h3>
+            <p>Submit a ticket and the triage decision will appear here —
+               category, priority, SLA, owning team, next actions and a
+               ready-to-send first response.</p>
+          </div>
+
+          <div class="result-content" id="result-content" hidden>
+            <div class="result-top">
+              <div>
+                <p class="ticket-label">Agent decision</p>
+                <h3 id="result-category">—</h3>
+              </div>
+              <span class="priority-badge" id="result-priority">P3</span>
+            </div>
+
+            <dl class="result-grid">
+              <div><dt>Owning team</dt><dd id="result-team">—</dd></div>
+              <div><dt>SLA target</dt><dd id="result-sla">—</dd></div>
+              <div><dt>Confidence</dt><dd id="result-confidence">—</dd></div>
+              <div><dt>Sentiment</dt><dd id="result-sentiment">—</dd></div>
+              <div><dt>Escalation risk</dt><dd id="result-escalation">—</dd></div>
+              <div><dt>SLA risk</dt><dd id="result-sla-risk">—</dd></div>
+            </dl>
+
+            <h4>Suggested knowledge article</h4>
+            <p class="result-reason" id="result-knowledge">—</p>
+
+            <h4>Agent activity (tools used)</h4>
+            <ul class="activity-list" id="result-activity"></ul>
+
+            <h4>Why this decision?</h4>
+            <p class="result-reason" id="result-reason">—</p>
+
+            <h4>Next actions for the team</h4>
+            <ul class="action-list" id="result-actions"></ul>
+
+            <h4>Draft first response</h4>
+            <blockquote class="draft-reply" id="result-reply">—</blockquote>
+
+            <h4>Human approval</h4>
+            <p class="approval-status" id="approval-status">
+              Waiting for a human to review this draft.
+            </p>
+            <div class="approval-buttons">
+              <button type="button" class="chip" data-approval="approved">✓ Approve &amp; send</button>
+              <button type="button" class="chip" data-approval="edit">✎ Needs edit</button>
+              <button type="button" class="chip" data-approval="rejected">✕ Reject draft</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TICKET QUEUE ================= -->
+    <section class="section section-soft" id="queue">
+      <div class="section-heading">
+        <p class="eyebrow">Ticket Queue</p>
+        <h2>Already triaged by the agent</h2>
+        <p>Sample queue (demo data). Shown as a ServiceNow-style list — rows and columns.
+           Use the filters to separate critical work from routine requests.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter tickets by priority">
+        <button class="chip chip-active" data-filter="all">All tickets</button>
+        <button class="chip" data-filter="P1">P1 · Critical</button>
+        <button class="chip" data-filter="P2">P2 · High</button>
+        <button class="chip" data-filter="P3">P3 · Medium</button>
+        <button class="chip" data-filter="P4">P4 · Low</button>
+      </div>
+
+      <!-- ServiceNow-style list view: rows and columns -->
+      <div class="list-view">
+        <div class="list-toolbar">
+          <span>Incidents &amp; Requests</span>
+          <span class="list-count" id="record-count">6 records</span>
+        </div>
+        <div class="table-scroll">
+          <table class="ticket-table">
+            <caption class="visually-hidden">
+              Sample tickets already triaged by the agent
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Number</th>
+                <th scope="col">Short description</th>
+                <th scope="col">Category</th>
+                <th scope="col">Priority</th>
+                <th scope="col">State</th>
+                <th scope="col">Assignment group</th>
+                <th scope="col">SLA</th>
+                <th scope="col">Escalation risk</th>
+                <th scope="col">Age</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ticket-row" data-priority="P1">
+                <td data-label="Number"><a class="ticket-number" href="#demo">INC-1042</a></td>
+                <td data-label="Short description">
+                  <strong>Checkout page returning 500 error</strong>
+                  <small>All customers affected. Agent detected outage keywords and escalated immediately.</small>
+                </td>
+                <td data-label="Category">Application Incident</td>
+                <td data-label="Priority"><span class="priority-badge priority-p1">P1</span></td>
+                <td data-label="State"><span class="state state-progress">In Progress</span></td>
+                <td data-label="Assignment group">Application Support L2</td>
+                <td data-label="SLA">4 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-high">High</strong></td>
+                <td data-label="Age">35 min</td>
+              </tr>
+
+              <tr class="ticket-row" data-priority="P2">
+                <td data-label="Number"><a class="ticket-number" href="#demo">INC-1043</a></td>
+                <td data-label="Short description">
+                  <strong>Campaign email links broken in Outlook</strong>
+                  <small>Rendering issue isolated to one client. Routed to email production for QA and fix.</small>
+                </td>
+                <td data-label="Category">Email / Campaign Production</td>
+                <td data-label="Priority"><span class="priority-badge priority-p2">P2</span></td>
+                <td data-label="State"><span class="state state-progress">In Progress</span></td>
+                <td data-label="Assignment group">Email Production</td>
+                <td data-label="SLA">8 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-medium">Medium</strong></td>
+                <td data-label="Age">2 hrs</td>
+              </tr>
+
+              <tr class="ticket-row" data-priority="P2">
+                <td data-label="Number"><a class="ticket-number" href="#demo">INC-1044</a></td>
+                <td data-label="Short description">
+                  <strong>Sales report totals do not match source data</strong>
+                  <small>Data mismatch flagged. Agent suggested SQL validation checks before re-running the report.</small>
+                </td>
+                <td data-label="Category">Data / SQL Issue</td>
+                <td data-label="Priority"><span class="priority-badge priority-p2">P2</span></td>
+                <td data-label="State"><span class="state state-hold">On Hold</span></td>
+                <td data-label="Assignment group">Data / SQL Support</td>
+                <td data-label="SLA">8 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-medium">Medium</strong></td>
+                <td data-label="Age">5 hrs</td>
+              </tr>
+
+              <tr class="ticket-row" data-priority="P3">
+                <td data-label="Number"><a class="ticket-number" href="#demo">REQ-2210</a></td>
+                <td data-label="Short description">
+                  <strong>Access request for reporting dashboard</strong>
+                  <small>Standard access flow. Agent attached the approval checklist and manager-approval step.</small>
+                </td>
+                <td data-label="Category">Access Management</td>
+                <td data-label="Priority"><span class="priority-badge priority-p3">P3</span></td>
+                <td data-label="State"><span class="state state-new">New</span></td>
+                <td data-label="Assignment group">Access Management</td>
+                <td data-label="SLA">24 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-low">Low</strong></td>
+                <td data-label="Age">1 hr</td>
+              </tr>
+
+              <tr class="ticket-row" data-priority="P3">
+                <td data-label="Number"><a class="ticket-number" href="#demo">INC-1045</a></td>
+                <td data-label="Short description">
+                  <strong>Password reset not received by new joiner</strong>
+                  <small>Single user, workaround available. Agent drafted the reply with self-service steps.</small>
+                </td>
+                <td data-label="Category">Access Management</td>
+                <td data-label="Priority"><span class="priority-badge priority-p3">P3</span></td>
+                <td data-label="State"><span class="state state-progress">In Progress</span></td>
+                <td data-label="Assignment group">Service Desk L1</td>
+                <td data-label="SLA">24 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-low">Low</strong></td>
+                <td data-label="Age">3 hrs</td>
+              </tr>
+
+              <tr class="ticket-row" data-priority="P4">
+                <td data-label="Number"><a class="ticket-number" href="#demo">REQ-2211</a></td>
+                <td data-label="Short description">
+                  <strong>Request to update team distribution list</strong>
+                  <small>Low impact, no deadline pressure. Scheduled into the routine request queue.</small>
+                </td>
+                <td data-label="Category">Service Request</td>
+                <td data-label="Priority"><span class="priority-badge priority-p4">P4</span></td>
+                <td data-label="State"><span class="state state-new">New</span></td>
+                <td data-label="Assignment group">Service Desk L1</td>
+                <td data-label="SLA">72 hrs</td>
+                <td data-label="Escalation risk"><strong class="risk-low">Low</strong></td>
+                <td data-label="Age">1 day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <p class="eyebrow">How It Works</p>
+        <h2>The agentic loop, in five steps</h2>
+        <p>“Agentic” means the system does not just answer — it observes,
+           decides, acts, and prepares the next step, with a human always
+           able to review the decision.</p>
+      </div>
+
+      <ol class="steps-grid">
+        <li class="step-card"><span class="step-number">01</span><h3>Observe</h3>
+          <p>Reads the title, description, impact and urgency — the same signals a good triage analyst looks for first.</p></li>
+        <li class="step-card"><span class="step-number">02</span><h3>Classify</h3>
+          <p>Matches the ticket to a category: incident, access, data, email production, or service request.</p></li>
+        <li class="step-card"><span class="step-number">03</span><h3>Prioritise</h3>
+          <p>Combines impact, urgency, waiting time and risk keywords to set P1–P4, the SLA target, and escalation risk.</p></li>
+        <li class="step-card"><span class="step-number">04</span><h3>Route</h3>
+          <p>Assigns the owning team with a clear reason, so tickets stop bouncing between queues.</p></li>
+        <li class="step-card"><span class="step-number">05</span><h3>Respond</h3>
+          <p>Drafts the first reply and next actions, then waits for human approval — the agent prepares, people decide.</p></li>
+      </ol>
+
+      <div class="card metrics-card">
+        <h3>What good triage improves <small>(illustrative demo metrics)</small></h3>
+        <div class="metric">
+          <div class="metric-label"><span>Correct first-time routing</span><strong>92%</strong></div>
+          <div class="metric-bar"><span style="width: 92%"></span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><span>Priority accuracy vs. analyst review</span><strong>89%</strong></div>
+          <div class="metric-bar"><span style="width: 89%"></span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><span>First response prepared automatically</span><strong>100%</strong></div>
+          <div class="metric-bar"><span style="width: 100%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS / ABOUT ================= -->
+    <section class="section section-soft" id="skills">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">About This Project</p>
+          <h2>Built from real service-delivery experience</h2>
+          <p>
+            I built this project to combine two sides of my work: service
+            delivery at Accenture — handling 300+ tickets in Jira/ServiceNow,
+            coordinating a team of ~8, and protecting SLAs with zero
+            escalations — and campaign operations at Google Operations
+            Center, where I independently deliver 6–8 email campaigns a
+            month through HTML/CSS build, unit testing, issue fixing and
+            launch-readiness checks with Google stakeholders.
+          </p>
+          <p>
+            The demo uses transparent rule-based agent logic in plain
+            JavaScript, so every decision can be explained in an interview.
+            The same design can later connect to an LLM API for smarter
+            classification.
+          </p>
+          <a class="button" href="#demo">Try the Demo Again ↑</a>
+        </div>
+
+        <ul class="skill-list">
+          <li><strong>HTML5</strong><span>Semantic tags — header, main, section, article, form — for structure, SEO and screen readers.</span></li>
+          <li><strong>CSS3</strong><span>CSS variables, Flexbox, Grid, gradients, shadows and responsive breakpoints. No framework.</span></li>
+          <li><strong>Vanilla JavaScript</strong><span>Small, commented functions for classification, priority, routing, filtering and draft replies.</span></li>
+          <li><strong>UX &amp; Accessibility</strong><span>Clear hierarchy, labelled form fields, keyboard-friendly buttons and readable colour contrast.</span></li>
+          <li><strong>Domain Knowledge</strong><span>Incident vs. request, P1–P4 priority, SLA targets, escalation risk, Jira/ServiceNow workflows, SQL and Power BI reporting, and first-response quality.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TARGET ROLES + BUILDER ================= -->
+    <section class="section" id="builder">
+      <div class="section-heading">
+        <p class="eyebrow">Why I Built This</p>
+        <h2>One project, two career tracks</h2>
+        <p>This project is designed around the roles my experience fits
+           best — not generic developer roles.</p>
+      </div>
+
+      <div class="track-grid">
+        <article class="card track-card">
+          <p class="ticket-label">Track 1 · Service Delivery</p>
+          <h3>Service Delivery / Application Support Senior Analyst</h3>
+          <p>Ticket classification, priority and SLA management, escalation
+             prevention, stakeholder updates and team coordination — the
+             work I did at Accenture, turned into a working agent.</p>
+        </article>
+        <article class="card track-card">
+          <p class="ticket-label">Track 2 · Campaign Operations</p>
+          <h3>Marketing / Campaign Operations Senior Analyst</h3>
+          <p>The same agent handles campaign and email-production tickets:
+             rendering issues, broken links, launch-readiness checks and
+             data/report questions — my current GOC expertise.</p>
+        </article>
+      </div>
+
+      <article class="card builder-card">
+        <div class="builder-avatar" aria-hidden="true">S</div>
+        <div>
+          <h3>Sreesti</h3>
+          <p class="builder-role">
+            Marketing Tech Process Senior Associate, Google Operations
+            Center · Previously Analyst at Accenture
+          </p>
+          <p>
+            Almost 4–4.5 years across service delivery and email campaign
+            operations. Strong suits: HTML, CSS, ticket/SLA handling,
+            stakeholder alignment and team coordination. Microsoft
+            Certified Power BI Data Analyst Associate, with SQL training.
+          </p>
+          <p class="builder-links">
+            <a href="https://www.linkedin.com/in/sreestijamuar" target="_blank" rel="noopener">
+              Connect on LinkedIn →
+            </a>
+          </p>
+        </div>
+      </article>
+
+      <div class="card metrics-card">
+        <h3>Build roadmap <small>(honest status)</small></h3>
+        <ol class="roadmap-list">
+          <li><strong>Now — working demo:</strong> transparent rule-based agent logic in Vanilla JavaScript, with human approval before any reply is sent.</li>
+          <li><strong>Next — smarter agent:</strong> connect an LLM API for summaries and recommendations, keeping the same human-approval guardrail.</li>
+          <li><strong>Later — real integration:</strong> connect to Jira / ServiceNow so tickets flow in and decisions are written back automatically.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Ticket Triage Agent</strong> — a service-delivery portfolio project by Sreesti.</p>
+    <p class="footer-note">Built with HTML, CSS and Vanilla JavaScript. Demo data only — no real tickets.</p>
+    <p class="footer-note">
+      <a href="https://www.linkedin.com/in/sreestijamuar" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

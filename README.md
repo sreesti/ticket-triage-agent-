@@ -1,63 +1,97 @@
-# Ticket Triage Agent for Service Delivery
+# Ticket Triage Agent
 
-A portfolio website by **Sreesti**, built with clean **HTML5 + CSS3 + Vanilla JavaScript** — no framework, no library.
+Hi, I am Sreesti. This is a small project I made with HTML, CSS and
+JavaScript. No framework, no library — just the basics, written in a
+clean way so anyone can read the code and understand it.
 
 **Live demo:** https://sreesti.github.io/ticket-triage-agent-/
 
-## Why this project
+## Why I made this
 
-This project uses "agentic AI" properly — not as a buzzword — and supports both sides of my experience:
+Most of my work experience is around tickets and campaigns, so I wanted
+to make a project from that only, instead of one more to-do app.
 
-1. **Service Delivery / Application Support Senior Analyst** — my Accenture experience (300+ tickets in Jira/ServiceNow, team of ~8, zero escalations) turned into a working agent.
-2. **Marketing / Campaign Operations Senior Analyst** — the agent also handles email/campaign-production and data-report tickets, matching my current GOC work (6–8 campaigns a month, HTML/CSS build, unit testing, launch-readiness checks).
+At Accenture, I worked in service delivery. I handled 300+ tickets in
+Jira and ServiceNow, and I was also coordinating a team of around 8
+people. In that whole time we had zero escalations, and honestly that
+is the part of my work I am most proud of.
 
-HTML/CSS are my strong suits, and this project shows them off in an operations context.
+Right now I am at Google Operations Center, where I build email
+campaigns using HTML and CSS. I handle around 6–8 campaigns in a month
+on my own, including testing and fixing issues before launch.
 
-## What the agent does
+So this project is a mix of both. HTML and CSS are my strong areas,
+and I wanted to show them with a real work problem, not just a design.
 
-1. **Observes** — reads title, description, business impact, urgency and waiting time
-2. **Classifies** — incident, access, data/SQL, email production, or service request
-3. **Prioritises** — sets P1–P4 and the matching SLA target
-4. **Flags risk** — calculates SLA risk (how much of the SLA clock is used) and escalation risk (priority + sentiment + SLA pressure)
-5. **Routes** — assigns the owning team with a clear reason, and suggests a knowledge article
-6. **Responds** — drafts next actions and a first reply
-7. **Waits for human approval** — Approve / Needs edit / Reject buttons. The agent prepares, a human decides. That human-in-the-loop step, plus the visible agent activity log (tools used), is what makes it genuinely "agentic".
+## What this tool does
 
-## How to run it
+You give it a ticket — title, description, impact, urgency, and how
+long it has already been waiting. Then it:
 
-1. Download / unzip the project folder.
-2. Open `index.html` in any browser. That's it — no server or install needed.
-3. Try the **Live Demo** section, or click a sample ticket.
+1. Reads the ticket and finds its category — incident, access issue,
+   data/SQL issue, email/campaign issue, or a normal service request.
+2. Decides the priority, P1 to P4, and the SLA time for it.
+3. Checks the risk — is the SLA about to break, and can this ticket
+   get escalated if nobody picks it up?
+4. Suggests which team should take it, and one knowledge article that
+   may help.
+5. Writes the next steps and a draft first reply for the user.
 
-## Project structure
+One thing I kept from my real work: the reply is only a draft. A person
+has to approve it, edit it, or reject it. In my experience, that one
+human check saves a lot of trouble later, so I did not want to remove
+it just to make the tool look more automatic.
 
-```
-ticket-triage-agent/
-├── index.html   → page structure (semantic HTML5)
-├── style.css    → all styling (variables, Grid, Flexbox, responsive)
-├── script.js    → agent logic (classification, priority, risk, routing)
-└── README.md    → this file
-```
+The ticket queue section shows the tickets in rows and columns, like
+how we see them in ServiceNow. You can filter by priority also.
 
-## How to explain it in an interview
+## How I built it
 
-> "I kept the agent logic transparent and rule-based so every decision can be explained. `script.js` scores the ticket text against keyword rules for each category, then combines impact, urgency, waiting time and risk words like 'down' or 'all users' to calculate P1–P4 priority, SLA risk and escalation risk. It routes the ticket to the owning team, suggests a knowledge article, and drafts the first response — but a human must approve before anything is sent. The same interface can later connect to an LLM API and to Jira/ServiceNow without changing the HTML or CSS."
+- `index.html` — the full page structure. I have used proper tags like
+  header, section, article and form.
+- `style.css` — all the styling in one file. I used CSS variables,
+  Flexbox and Grid, and made it responsive so it works on mobile also.
+- `script.js` — the logic part. It matches keywords from the ticket
+  text, then uses impact, urgency and waiting time to decide priority
+  and risk.
 
-## Skills showcased
+Right now the logic is rule-based, not a live AI model. I kept it like
+this on purpose, because I should be able to explain every decision
+the tool is taking. If I cannot explain it, I should not put it in my
+project.
 
-- Semantic HTML5 (`header`, `main`, `section`, `article`, `form`, `dl`)
-- Modern CSS3: variables, Flexbox, Grid, gradients, shadows and responsive breakpoints
-- Vanilla JavaScript: data objects, small single-purpose functions, DOM updates, event listeners
-- UX & accessibility: labelled fields, focus states, `aria-live` result panel, readable contrast
-- Service-delivery domain knowledge: incident vs. request, P1–P4, SLA and escalation management, Jira/ServiceNow workflows, SQL/Power BI context, first-response quality
+## How to run
 
-## Project summary
+Just open `index.html` in a browser. No server, no installation.
+Try the sample tickets in the Live Demo section first — the production
+outage one shows the full flow nicely.
 
-> Built an agentic AI Ticket Triage Agent (HTML/CSS/JavaScript) that classifies support tickets, assigns P1–P4 priority, flags SLA and escalation risk, routes to owning teams, suggests knowledge articles, and drafts first responses for human approval — based on service-delivery experience handling 300+ tickets and coordinating a team of ~8 with zero escalations.
+## What is not perfect yet
 
-## Honest status and roadmap
+- If someone writes the ticket with spelling mistakes, the keyword
+  matching can miss it.
+- It cannot see attachments or old ticket history.
+- The confidence score is rough. It is only based on how many keywords
+  matched.
 
-- **Now:** front-end demo with rule-based logic and sample data. No real tickets, no live AI model yet.
-- **Next:** connect an LLM API for summaries and recommendations, keeping human approval.
-- **Later:** integrate with Jira/ServiceNow so decisions are written back automatically.
+I know these things, and I am okay with them for now. This is a first
+version, not a finished product.
 
+## What I want to do next
+
+- Add an AI model only for writing better summaries and replies. The
+  priority and routing decisions will still stay explainable.
+- Check for duplicate tickets, because in real queues the same issue
+  comes many times.
+- One day, connect it with Jira or ServiceNow so tickets come directly
+  from there.
+
+## About me
+
+I have almost 4–4.5 years of experience in service delivery and email
+campaign operations. My strong areas are HTML, CSS, ticket and SLA
+handling, and working with stakeholders. I am also Microsoft Certified
+in Power BI and have done SQL training.
+
+You can connect with me on LinkedIn:
+https://www.linkedin.com/in/sreestijamuar
